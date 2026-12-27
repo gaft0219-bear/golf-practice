@@ -7,45 +7,44 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ゴルフ練習メモ">
-  <meta name="theme-color" content="#14532d">
+  <meta name="apple-mobile-web-app-title" content="Golf Practice">
+  <meta name="theme-color" content="#1B5E20">
   <meta name="format-detection" content="telephone=no">
-  <title>ゴルフ練習メモ - 100切りトラッカー</title>
+  <title>Golf Practice 100切り記録</title>
 
   <!-- インラインSVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314532d'/%3E%3Ccircle cx='32' cy='47' r='10' fill='%23166534'/%3E%3Cpath d='M26 47V16l18 6-18 6' fill='none' stroke='%23fbbf24' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='42' cy='46' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
-  <!-- Canvasで動的にPNG Data URLを設定するapple-touch-icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231B5E20'/%3E%3Ccircle cx='32' cy='48' r='10' fill='%232E7D32'/%3E%3Cpath d='M25 48V15l19 6-19 6' fill='none' stroke='%23FBC02D' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='43' cy='46' r='5' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <!-- Canvasで動的生成するPNGアプリアイコン & Web App Manifest -->
   <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
-  <!-- Blob URLで動的に設定するWeb App Manifest -->
   <link id="web-manifest" rel="manifest" href="">
 
   <style>
     /* =========================================
-       デザインシステム・CSS変数
+       デザインシステム（ゴルフグリーン＆オフホワイト）
        ========================================= */
     :root {
-      --green-900: #14532d;
-      --green-800: #166534;
-      --green-600: #16a34a;
-      --emerald-500: #10b981;
-      --green-pale: #ecfdf5;
-      --green-border: #a7f3d0;
-      --bg-body: #f8fafc;
-      --bg-card: #ffffff;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --text-muted: #64748b;
-      --border-light: #e2e8f0;
-      --gold-600: #d97706;
-      --gold-100: #fef3c7;
-      --gold-300: #fcd34d;
-      --danger: #dc2626;
-      --danger-pale: #fef2f2;
+      --green-dark: #1B5E20;
+      --green-main: #2E7D32;
+      --green-light: #43A047;
+      --green-pale: #E8F5E9;
+      --green-border: #A5D6A7;
+      --bg-body: #F6F8F5;
+      --bg-card: #FFFFFF;
+      --text-main: #1C261F;
+      --text-sub: #4B5B50;
+      --text-muted: #708075;
+      --border-light: #DCE4DD;
+      --gold-dark: #B45309;
+      --gold-main: #D97706;
+      --gold-pale: #FFFBEB;
+      --gold-border: #FCD34D;
+      --danger: #C62828;
+      --danger-pale: #FFEBEE;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 4px 14px rgba(20, 83, 45, 0.12);
+      --shadow-sm: 0 1px 3px rgba(27, 94, 32, 0.07), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(27, 94, 32, 0.14);
     }
 
     * {
@@ -69,11 +68,11 @@
     }
 
     /* =========================================
-       ヘッダー（セーフエリア対応）
+       ヘッダー（iOSセーフエリア対応）
        ========================================= */
     .app-header {
-      background: linear-gradient(135deg, var(--green-900) 0%, var(--green-800) 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-main) 100%);
+      color: #FFFFFF;
       padding-top: max(12px, env(safe-area-inset-top));
       padding-bottom: 12px;
       padding-left: 16px;
@@ -85,7 +84,7 @@
     }
 
     .header-inner {
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -104,8 +103,8 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -113,22 +112,21 @@
     }
 
     .brand-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       margin: 0;
-      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .brand-sub {
-      font-size: 0.7rem;
-      color: #bbf7d0;
+      font-size: 0.69rem;
+      color: #C8E6C9;
       margin: 0;
     }
 
-    .pwa-status-btn {
+    .pwa-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -137,40 +135,39 @@
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      color: #FFFFFF;
       flex-shrink: 0;
-      transition: background 0.15s;
     }
 
-    .pwa-status-btn:active {
-      background: rgba(255, 255, 255, 0.25);
+    .pwa-badge:active {
+      background: rgba(255, 255, 255, 0.26);
     }
 
     .pwa-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #fbbf24;
+      background: #FBC02D;
     }
 
-    .pwa-status-btn.standalone .pwa-dot {
-      background: #34d399;
+    .pwa-badge.standalone .pwa-dot {
+      background: #69F0AE;
     }
 
     /* =========================================
-       メインコンテナ & タブパネル
+       メインコンテナ & タブ
        ========================================= */
     .container {
-      max-width: 780px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 14px 14px 20px;
+      padding: 14px 14px 24px;
     }
 
     .tab-panel {
       display: none;
-      animation: fadeIn 0.18s ease-out;
+      animation: fadeIn 0.16s ease-out;
     }
 
     .tab-panel.active {
@@ -182,13 +179,13 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 固定ボトムナビゲーション（セーフエリア対応） */
+    /* 下部固定タブバー（セーフエリア対応） */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-top: 1px solid var(--border-light);
@@ -197,7 +194,7 @@
       padding-top: 8px;
       padding-bottom: max(10px, env(safe-area-inset-bottom));
       z-index: 50;
-      box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
     }
 
     .nav-btn {
@@ -209,7 +206,7 @@
       justify-content: center;
       gap: 3px;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
       padding: 4px;
@@ -217,7 +214,7 @@
     }
 
     .nav-btn.active {
-      color: var(--green-900);
+      color: var(--green-dark);
     }
 
     .nav-btn.active::before {
@@ -227,12 +224,12 @@
       left: 22%;
       right: 22%;
       height: 3px;
-      background: var(--emerald-500);
+      background: var(--green-main);
       border-radius: 0 0 4px 4px;
     }
 
     /* =========================================
-       カード & バッジ
+       カード・要点ボックス・バッジ
        ========================================= */
     .card {
       background: var(--bg-card);
@@ -255,7 +252,7 @@
     .card-title {
       font-size: 0.98rem;
       font-weight: 800;
-      color: var(--green-900);
+      color: var(--green-dark);
       margin: 0;
       display: flex;
       align-items: center;
@@ -274,27 +271,27 @@
 
     .badge-green {
       background: var(--green-pale);
-      color: var(--green-900);
+      color: var(--green-dark);
       border: 1px solid var(--green-border);
     }
 
     .badge-gold {
-      background: var(--gold-100);
-      color: #92400e;
-      border: 1px solid var(--gold-300);
+      background: var(--gold-pale);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-border);
     }
 
     .badge-pass {
-      background: linear-gradient(135deg, #059669, #d97706);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      background: linear-gradient(135deg, var(--green-main), var(--gold-main));
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(46, 125, 50, 0.25);
     }
 
-    /* 今日の最優先テーマバナー */
+    /* 前回メモのリマインダーバナー */
     .reminder-banner {
-      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-      border: 1.5px solid var(--gold-300);
-      border-left: 5px solid var(--gold-600);
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 1.5px solid var(--gold-border);
+      border-left: 5px solid var(--gold-main);
       border-radius: var(--radius-md);
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -304,82 +301,74 @@
     .reminder-label {
       font-size: 0.72rem;
       font-weight: 800;
-      color: #b45309;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      color: var(--gold-dark);
       margin-bottom: 3px;
     }
 
     .reminder-text {
       font-size: 0.95rem;
       font-weight: 800;
-      color: #78350f;
+      color: #78350F;
       margin: 0;
     }
 
+    /* シンプル要点ボックス（1〜2行専用） */
+    .point-box {
+      background: var(--green-pale);
+      border-left: 4px solid var(--green-main);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.81rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .point-box strong {
+      color: var(--green-dark);
+    }
+
     /* =========================================
-       フォーム・入力コントロール
+       フォーム・チェックリスト・進捗バー
        ========================================= */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 420px) {
-      .grid-3 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .grid-3 > div:first-child {
-        grid-column: 1 / -1;
-      }
-    }
-
     .field-label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 700;
       color: var(--text-sub);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .input-control {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1.5px solid var(--border-light);
       border-radius: var(--radius-sm);
       font-size: 0.95rem;
       color: var(--text-main);
-      background: #ffffff;
+      background: #FFFFFF;
       font-family: inherit;
-      appearance: none;
     }
 
     .input-control:focus {
       outline: none;
-      border-color: var(--emerald-500);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
     }
 
-    textarea.input-control {
-      resize: vertical;
-      min-height: 70px;
-    }
-
-    /* 進捗バー & チェックリスト */
-    .progress-header {
+    .progress-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--green-900);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--green-dark);
       margin-bottom: 6px;
     }
 
     .progress-track {
       height: 10px;
-      background: #e2e8f0;
+      background: #E2EAE3;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 12px;
@@ -388,25 +377,25 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--green-800), var(--emerald-500));
+      background: linear-gradient(90deg, var(--green-dark), var(--green-light));
       border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.22s ease;
     }
 
     .menu-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .menu-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: var(--radius-md);
       border: 1.5px solid var(--border-light);
-      background: #ffffff;
+      background: #FFFFFF;
       cursor: pointer;
       user-select: none;
       transition: all 0.15s;
@@ -414,28 +403,28 @@
 
     .menu-item.done {
       background: var(--green-pale);
-      border-color: var(--emerald-500);
+      border-color: var(--green-main);
     }
 
     .menu-check {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
-      border: 2px solid #cbd5e1;
+      border: 2px solid #B9C8BC;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       font-weight: 800;
-      font-size: 0.85rem;
-      background: #ffffff;
+      font-size: 0.9rem;
+      background: #FFFFFF;
       color: transparent;
     }
 
     .menu-item.done .menu-check {
-      background: var(--green-800);
-      border-color: var(--green-800);
-      color: #ffffff;
+      background: var(--green-main);
+      border-color: var(--green-main);
+      color: #FFFFFF;
     }
 
     .menu-body {
@@ -444,32 +433,102 @@
     }
 
     .menu-name {
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       color: var(--text-main);
     }
 
     .menu-desc {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
 
     .menu-balls {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--green-800);
-      background: #f1f5f9;
-      padding: 3px 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: #EEF3EE;
+      padding: 4px 8px;
       border-radius: 6px;
       flex-shrink: 0;
     }
 
     .menu-item.done .menu-balls {
-      background: #d1fae5;
+      background: #C8E6C9;
+    }
+
+    .note-line {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: var(--gold-pale);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-border);
     }
 
     /* =========================================
-       DR 球筋カウンター & アドバイス & SVG打点マップ
+       選択ボタン（3択 / 複数タグ）
+       ========================================= */
+    .btn-group-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-group-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .choice-btn {
+      padding: 11px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .choice-btn.selected {
+      background: var(--green-dark);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .tag-btn {
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tag-btn.selected {
+      background: var(--green-pale);
+      color: var(--green-dark);
+      border-color: var(--green-main);
+    }
+
+    /* =========================================
+       DR 球筋カウンター & SVGフェース打点マップ
        ========================================= */
     .counter-row {
       display: flex;
@@ -477,7 +536,7 @@
       justify-content: space-between;
       padding: 10px 12px;
       border-radius: var(--radius-md);
-      background: #f8fafc;
+      background: #F8FAF8;
       border: 1px solid var(--border-light);
       margin-bottom: 8px;
       gap: 8px;
@@ -491,7 +550,6 @@
     .counter-label {
       font-size: 0.86rem;
       font-weight: 700;
-      color: var(--text-main);
     }
 
     .counter-btns {
@@ -502,13 +560,13 @@
     }
 
     .cnt-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
+      border: 1.5px solid #C2CFC4;
+      background: #FFFFFF;
       color: var(--text-main);
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -520,25 +578,25 @@
     .cnt-btn:active {
       transform: scale(0.92);
       background: var(--green-pale);
-      border-color: var(--emerald-500);
+      border-color: var(--green-main);
     }
 
     .cnt-val {
       min-width: 28px;
       text-align: center;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--green-900);
+      color: var(--green-dark);
     }
 
     .dr-score-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, var(--green-900), var(--green-800));
-      color: #ffffff;
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #FFFFFF;
       margin: 12px 0;
       gap: 10px;
     }
@@ -550,24 +608,17 @@
     }
 
     .advice-box {
-      background: #fffbeb;
-      border: 1.5px solid var(--gold-300);
+      background: var(--gold-pale);
+      border: 1.5px solid var(--gold-border);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 0.83rem;
-      color: #78350f;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      color: #78350F;
     }
 
-    .advice-title {
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: #92400e;
-    }
-
-    /* SVGフェース打点マップ */
     .face-map-box {
-      background: #f1f5f9;
+      background: #F1F5F1;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
       padding: 12px;
@@ -579,13 +630,14 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .face-svg-wrap {
       width: 100%;
       max-width: 340px;
-      margin: 0 auto 10px;
+      margin: 0 auto;
       touch-action: manipulation;
     }
 
@@ -597,81 +649,58 @@
       user-select: none;
     }
 
-    /* 選択チップ */
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip-btn {
-      flex: 1 1 auto;
-      min-width: 90px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-light);
-      background: #ffffff;
-      color: var(--text-sub);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .chip-btn.selected {
-      background: var(--green-900);
-      color: #ffffff;
-      border-color: var(--green-900);
-    }
-
-    /* AW キャリー入力 */
-    .aw-carry-list {
+    /* =========================================
+       AW 実測キャリー入力
+       ========================================= */
+    .aw-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-bottom: 12px;
     }
 
     .aw-row {
       display: grid;
-      grid-template-columns: 76px 1fr 78px;
+      grid-template-columns: 74px 1fr 78px;
       align-items: center;
       gap: 10px;
-      background: #f8fafc;
+      background: #F8FAF8;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-light);
     }
 
     .aw-target {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 800;
-      color: var(--green-900);
+      color: var(--green-dark);
     }
 
     .aw-diff {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
-      padding: 4px 6px;
+      padding: 5px 6px;
       border-radius: 6px;
-      background: #e2e8f0;
+      background: #E2EAE3;
       color: var(--text-muted);
     }
 
-    .aw-diff.good { background: #d1fae5; color: #065f46; }
-    .aw-diff.warn { background: #fef3c7; color: #92400e; }
+    .aw-diff.good { background: #C8E6C9; color: #1B5E20; }
+    .aw-diff.warn { background: #FEF3C7; color: #B45309; }
 
     /* 次回試すこと強調枠 */
-    .next-focus-card {
-      background: linear-gradient(135deg, #ecfdf5 0%, #fffbeb 100%);
-      border: 2px solid var(--emerald-500);
+    .next-focus-box {
+      background: linear-gradient(135deg, #E8F5E9 0%, #FFFBEB 100%);
+      border: 2px solid var(--green-main);
       border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 13px;
+      margin-bottom: 14px;
     }
 
-    /* ボタン */
+    /* =========================================
+       共通ボタン
+       ========================================= */
     .btn {
       width: 100%;
       padding: 14px 16px;
@@ -684,7 +713,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.1s, opacity 0.15s;
+      transition: transform 0.1s;
     }
 
     .btn:active {
@@ -692,71 +721,66 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--green-900), var(--green-800));
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.28);
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.26);
     }
 
     .btn-outline {
-      background: #ffffff;
-      color: var(--green-900);
-      border: 1.5px solid var(--green-800);
+      background: #FFFFFF;
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-main);
     }
 
     .btn-sm {
       width: auto;
-      padding: 7px 12px;
-      font-size: 0.78rem;
+      padding: 7px 11px;
+      font-size: 0.77rem;
       border-radius: var(--radius-sm);
     }
 
     .btn-danger {
       background: var(--danger-pale);
       color: var(--danger);
-      border: 1px solid #fecaca;
+      border: 1px solid #FFCDD2;
     }
 
     /* =========================================
        タブ2：履歴・推移
        ========================================= */
-    .stat-grid {
+    .stat-grid-3 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    @media (min-width: 600px) {
-      .stat-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
     .stat-card {
-      background: #ffffff;
+      background: #FFFFFF;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 12px 10px;
+      text-align: center;
       box-shadow: var(--shadow-sm);
     }
 
     .stat-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .stat-val {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      color: var(--green-900);
+      color: var(--green-dark);
       margin-top: 2px;
     }
 
     .data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.82rem;
+      font-size: 0.83rem;
     }
 
     .data-table th, .data-table td {
@@ -768,15 +792,15 @@
     .data-table th {
       font-size: 0.74rem;
       color: var(--text-muted);
-      background: #f8fafc;
+      background: #F6F8F5;
       font-weight: 700;
     }
 
     .history-card {
-      background: #ffffff;
+      background: #FFFFFF;
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 10px;
       box-shadow: var(--shadow-sm);
     }
@@ -784,15 +808,16 @@
     .history-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .history-date {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 800;
-      color: var(--green-900);
+      color: var(--green-dark);
     }
 
     .history-body-grid {
@@ -811,7 +836,7 @@
     }
 
     .mini-face-wrap {
-      width: 86px;
+      width: 82px;
       flex-shrink: 0;
     }
 
@@ -819,11 +844,11 @@
       margin-top: 8px;
       padding: 7px 10px;
       border-radius: 8px;
-      background: #fffbeb;
-      border-left: 3px solid var(--gold-600);
+      background: var(--gold-pale);
+      border-left: 3px solid var(--gold-main);
       font-size: 0.8rem;
       font-weight: 700;
-      color: #92400e;
+      color: #78350F;
     }
 
     .backup-grid {
@@ -833,54 +858,32 @@
     }
 
     /* =========================================
-       タブ3：即席リセット
+       タブ3：即席リセット（超シンプルリスト）
        ========================================= */
-    .recipe-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+    .reset-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
-    @media (min-width: 560px) {
-      .recipe-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .recipe-item {
-      background: var(--green-pale);
-      border-left: 4px solid var(--green-800);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-    }
-
-    .recipe-item strong {
-      display: block;
-      color: var(--green-900);
-      font-size: 0.78rem;
-      margin-bottom: 2px;
-    }
-
-    .fix-card {
+    .reset-item {
+      background: #F8FAF8;
       border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-      margin-bottom: 8px;
-      background: #f8fafc;
+      border-left: 4px solid var(--green-main);
+      border-radius: 8px;
+      padding: 10px 12px;
     }
 
-    .fix-title {
-      font-size: 0.86rem;
+    .reset-symptom {
+      font-size: 0.84rem;
       font-weight: 800;
-      color: var(--green-900);
-      margin-bottom: 4px;
+      color: var(--green-dark);
+      margin-bottom: 3px;
     }
 
-    .fix-body {
-      font-size: 0.8rem;
-      color: var(--text-sub);
+    .reset-action {
+      font-size: 0.81rem;
+      color: var(--text-main);
       margin: 0;
     }
 
@@ -892,16 +895,16 @@
       bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: #0f172a;
-      color: #ffffff;
+      background: #1C261F;
+      color: #FFFFFF;
       padding: 11px 18px;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
       z-index: 100;
       max-width: 90vw;
       text-align: center;
@@ -915,7 +918,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(28, 38, 31, 0.56);
       display: none;
       align-items: center;
       justify-content: center;
@@ -928,20 +931,20 @@
     }
 
     .modal-box {
-      background: #ffffff;
+      background: #FFFFFF;
       border-radius: var(--radius-lg);
       padding: 20px;
       max-width: 420px;
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
     }
 
     .modal-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 800;
-      color: var(--green-900);
+      color: var(--green-dark);
       margin: 0 0 10px;
     }
 
@@ -960,9 +963,9 @@
 
     .empty-state {
       text-align: center;
-      padding: 26px 12px;
+      padding: 24px 12px;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
   </style>
 </head>
@@ -973,20 +976,20 @@
     <div class="header-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBC02D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 21h14"/><path d="M8 21V4l11 4-11 4"/>
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">ゴルフ練習メモ</h1>
-          <p class="brand-sub">100切りトラッカー｜SIM2 Max / 9i / AW</p>
+          <h1 class="brand-title">Golf Practice 100切り記録</h1>
+          <p class="brand-sub">9i → DR → 仮想ラウンド → AW（最後）</p>
         </div>
       </div>
 
-      <!-- PWA起動状態バッジ（タップでガイド表示） -->
-      <button type="button" id="pwa-status-btn" class="pwa-status-btn" onclick="openPwaModal()">
+      <!-- PWA起動状態バッジ -->
+      <button type="button" id="pwa-badge" class="pwa-badge" onclick="openModal('pwa-modal')">
         <span class="pwa-dot"></span>
-        <span id="pwa-status-label">ブラウザ起動中</span>
+        <span id="pwa-badge-label">ブラウザ表示</span>
       </button>
     </div>
   </header>
@@ -994,187 +997,192 @@
   <main class="container">
 
     <!-- =================================================
-         タブ1：記録する
+         タブ1：記録する（順番厳守：9i → DR → 仮想ラウンド → AW）
          ================================================= -->
     <section id="tab-record" class="tab-panel active">
 
-      <!-- 前回の「次回試すこと」リマインダー -->
-      <div id="today-reminder" class="reminder-banner" style="display: none;">
-        <div class="reminder-label">🎯 今日の最優先テーマ（前回メモより）</div>
+      <!-- 0. 前回メモのリマインダーバナー -->
+      <div id="today-reminder" class="reminder-banner" style="display:none;">
+        <div class="reminder-label">🎯 次回試すこと（前回メモより）</div>
         <p id="today-reminder-text" class="reminder-text"></p>
       </div>
 
-      <!-- 基本情報 -->
+      <!-- 1. 日付・総球数進捗バー（目標150球） -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">基本情報</h2>
-          <span class="badge badge-green">今日の練習</span>
+          <h2 class="card-title">今日の練習メニュー（150球）</h2>
+          <input type="date" id="input-date" class="input-control" style="width:auto; padding:6px 10px; font-size:0.84rem;">
         </div>
-        <div class="grid-3">
-          <div>
-            <label class="field-label" for="input-date">日付</label>
-            <input type="date" id="input-date" class="input-control">
-          </div>
-          <div>
-            <label class="field-label" for="input-balls">合計球数</label>
-            <input type="number" id="input-balls" class="input-control" value="150" min="0" step="5">
-          </div>
-          <div>
-            <label class="field-label" for="input-minutes">練習時間(分)</label>
-            <input type="number" id="input-minutes" class="input-control" value="90" min="0" step="5">
-          </div>
-        </div>
-      </div>
 
-      <!-- 90分・150球メニュー進捗 -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">90分・150球メニュー進捗</h2>
-          <span id="menu-balls-badge" class="badge badge-green">消化 0 / 150球</span>
-        </div>
-        <div class="progress-header">
-          <span id="menu-count-text">0 / 7 項目完了</span>
+        <div class="progress-top">
+          <span id="menu-balls-text">完了 0 / 150球</span>
           <span id="menu-pct-text">0%</span>
         </div>
         <div class="progress-track">
           <div id="menu-progress-fill" class="progress-fill"></div>
         </div>
+
         <div id="menu-list" class="menu-list"></div>
+        <div class="note-line">💡 AWは最後に打つ（9iのシャンク連鎖防止）</div>
       </div>
 
-      <!-- SIM2 Max ドライバー記録 -->
+      <!-- 2. カード①：9番アイアン（35球） -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">SIM2 Max ドライバー</h2>
-          <span class="badge badge-gold">9.0° / HIGHER -1 (10.5°)</span>
+          <h2 class="card-title">① 9番アイアン</h2>
+          <span class="badge badge-green">35球</span>
+        </div>
+
+        <div class="point-box">
+          <strong>構え：</strong>左足体重6:4・ボール中央・ボール左側面を見る<br>
+          <strong>狙い：</strong>7〜8割で「ボールの先」を擦り、左足で2秒静止
+        </div>
+
+        <span class="field-label">ソール下端の青い帯（ダフリ確認）</span>
+        <div class="btn-group-3" id="i9-sole-group">
+          <button type="button" class="choice-btn" data-val="薄い◎">薄い◎</button>
+          <button type="button" class="choice-btn" data-val="普通△">普通△</button>
+          <button type="button" class="choice-btn" data-val="濃い×">濃い×</button>
+        </div>
+
+        <span class="field-label">打感・球筋タグ（複数選択可）</span>
+        <div class="tag-group" id="i9-tags-group">
+          <button type="button" class="tag-btn" data-val="クリーン◎">クリーン◎</button>
+          <button type="button" class="tag-btn" data-val="ダフリ気味">ダフリ気味</button>
+          <button type="button" class="tag-btn" data-val="トップ気味">トップ気味</button>
+          <button type="button" class="tag-btn" data-val="シャンク出た">シャンク出た</button>
+        </div>
+
+        <label class="field-label" for="i9-memo">9i メモ（任意・1行）</label>
+        <input type="text" id="i9-memo" class="input-control" placeholder="例：ボールの先を擦る意識で乾いた音が出た">
+      </div>
+
+      <!-- 3. カード②：SIM2 MAX ドライバー（30球） -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">② SIM2 MAX ドライバー</h2>
+          <span class="badge badge-gold">30球</span>
+        </div>
+
+        <div class="point-box">
+          <strong>構え：</strong>ティー1/2・靴半足分離れる・空中スクエア1秒確認・体重5:5・膝ゆるめ<br>
+          <strong>狙い：</strong>10時-2時でテンポ確認 → 胸を回してフルフィニッシュ2秒静止
         </div>
 
         <div id="dr-counters"></div>
 
         <div class="dr-score-banner">
           <div>
-            <div style="font-size:0.76rem; opacity:0.9;">理想球筋率（まっすぐ・軽いフェード）</div>
-            <div id="dr-total-label" style="font-size:0.74rem; opacity:0.8;">計測合計: 0球</div>
+            <div style="font-size:0.76rem; opacity:0.92;">理想球筋率（ストレート〜軽フェード）</div>
+            <div id="dr-total-label" style="font-size:0.74rem; opacity:0.82;">計測合計: 0球</div>
           </div>
           <div style="text-align:right;">
             <div id="dr-rate-val" class="dr-rate-big">--%</div>
-            <span id="dr-pass-badge" class="badge badge-pass" style="display:none; margin-top:4px;">80%以上 合格！</span>
+            <span id="dr-pass-badge" class="badge badge-pass" style="display:none; margin-top:4px;">合格ライン達成（80%以上）</span>
           </div>
         </div>
 
-        <!-- 自動修正アドバイス -->
+        <!-- 最多ミスに応じた1行自動アドバイス -->
         <div id="dr-advice-box" class="advice-box" style="display:none;">
-          <div class="advice-title">💡 最多ミスに応じた即席修正アドバイス</div>
-          <div id="dr-advice-text"></div>
+          <strong style="color:var(--gold-dark);">💡 自動アドバイス：</strong>
+          <span id="dr-advice-text"></span>
         </div>
 
-        <!-- インタラクティブSVGフェース打点マップ -->
+        <!-- インタラクティブSVGドライバーフェース打点マップ -->
         <div class="face-map-box">
           <div class="face-map-top">
-            <span class="field-label" style="margin:0;">フェース打点マップ（タップで赤丸追加）</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="clearFaceMarks()">クリア</button>
+            <span class="field-label" style="margin:0;">フェース打点マップ（タップで赤丸記録）</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="undoFaceMark()">1点戻す</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearFaceMarks()">クリア</button>
+            </div>
           </div>
           <div class="face-svg-wrap">
             <svg id="dr-face-svg" class="face-svg" viewBox="0 0 300 175" role="img" aria-label="ドライバーフェース打点マップ">
-              <!-- フェース外枠 -->
-              <path d="M35,28 C95,10 205,10 265,28 C286,35 292,65 288,105 C284,142 260,158 210,162 C150,167 90,165 45,152 C18,144 12,115 14,78 C16,48 22,33 35,28 Z" fill="#1e293b" stroke="#475569" stroke-width="3"/>
-              <!-- スコアライン（溝） -->
-              <g stroke="#334155" stroke-width="1.5">
+              <path d="M35,28 C95,10 205,10 265,28 C286,35 292,65 288,105 C284,142 260,158 210,162 C150,167 90,165 45,152 C18,144 12,115 14,78 C16,48 22,33 35,28 Z" fill="#1E2922" stroke="#4B5B50" stroke-width="3"/>
+              <g stroke="#36453B" stroke-width="1.5">
                 <line x1="60" y1="55" x2="240" y2="55"/>
                 <line x1="52" y1="73" x2="248" y2="73"/>
                 <line x1="50" y1="91" x2="250" y2="91"/>
                 <line x1="54" y1="109" x2="246" y2="109"/>
                 <line x1="62" y1="127" x2="238" y2="127"/>
               </g>
-              <!-- 3x3 ガイド線 -->
-              <g stroke="#475569" stroke-width="1" stroke-dasharray="4 3">
+              <g stroke="#4B5B50" stroke-width="1" stroke-dasharray="4 3">
                 <line x1="112" y1="22" x2="112" y2="160"/>
                 <line x1="188" y1="22" x2="188" y2="160"/>
                 <line x1="20" y1="68" x2="285" y2="68"/>
                 <line x1="20" y1="115" x2="285" y2="115"/>
               </g>
               <!-- 中央芯サークル -->
-              <circle cx="150" cy="91" r="22" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="2" stroke-dasharray="3 2"/>
-              <circle cx="150" cy="91" r="3" fill="#10b981"/>
-              <!-- エリアラベル -->
-              <text x="64" y="42" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">トゥ</text>
-              <text x="150" y="42" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">中央（芯）</text>
-              <text x="236" y="42" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">ヒール</text>
-              <!-- 打点マーク描画グループ -->
+              <circle cx="150" cy="91" r="22" fill="rgba(67,160,71,0.22)" stroke="#66BB6A" stroke-width="2" stroke-dasharray="3 2"/>
+              <circle cx="150" cy="91" r="3" fill="#66BB6A"/>
+              <text x="64" y="42" fill="#9EB0A3" font-size="11" font-weight="700" text-anchor="middle">トゥ</text>
+              <text x="150" y="42" fill="#C8E6C9" font-size="11" font-weight="700" text-anchor="middle">中央（芯）</text>
+              <text x="236" y="42" fill="#9EB0A3" font-size="11" font-weight="700" text-anchor="middle">ヒール</text>
               <g id="dr-face-marks-layer"></g>
             </svg>
           </div>
-          <div id="dr-sole-toggle" class="menu-item" onclick="toggleDrSole()">
-            <div class="menu-check" id="dr-sole-check">✓</div>
-            <div class="menu-body">
-              <div class="menu-name">ソール擦れあり</div>
-              <div class="menu-desc">フェース下端の青い擦れ跡・ダフリ気味</div>
-            </div>
-          </div>
         </div>
       </div>
 
-      <!-- 9番アイアンチェック -->
+      <!-- 4. カード③：仮想ラウンド（25球） -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">9番アイアン（基準クラブ）</h2>
-          <span class="badge badge-green">隠れダフリ確認</span>
+          <h2 class="card-title">③ 仮想ラウンド</h2>
+          <span class="badge badge-green">25球</span>
         </div>
 
-        <div style="margin-bottom: 12px;">
-          <span class="field-label">ソール際の青い帯（隠れダフリ）</span>
-          <div class="chip-group" id="i9-sole-group">
-            <button type="button" class="chip-btn" data-val="消えた（理想）">消えた（理想）</button>
-            <button type="button" class="chip-btn" data-val="うっすら">うっすら</button>
-            <button type="button" class="chip-btn" data-val="濃い">濃い</button>
-          </div>
+        <div class="point-box">
+          <strong>手順：</strong>DR(5:5) → 9i(6:4) → AW(6:4) を毎回後ろから構え直して1球勝負
         </div>
 
-        <div style="margin-bottom: 12px;">
-          <span class="field-label">打点の高さ</span>
-          <div class="chip-group" id="i9-height-group">
-            <button type="button" class="chip-btn" data-val="下から2〜4本目（理想）">下から2〜4本目（理想）</button>
-            <button type="button" class="chip-btn" data-val="やや上寄り">やや上寄り</button>
-            <button type="button" class="chip-btn" data-val="上部・トップ">上部・トップ</button>
-          </div>
-        </div>
-
-        <div>
-          <span class="field-label">打感・音</span>
-          <div class="chip-group" id="i9-feel-group">
-            <button type="button" class="chip-btn" data-val="低く乾いた音（理想）">低く乾いた音（理想）</button>
-            <button type="button" class="chip-btn" data-val="少し噛み感">少し噛み感</button>
-            <button type="button" class="chip-btn" data-val="薄い">薄い</button>
-          </div>
+        <span class="field-label">クラブ切り替えの手応え</span>
+        <div class="btn-group-3" id="vr-feel-group" style="margin-bottom:0;">
+          <button type="button" class="choice-btn" data-val="スムーズ◎">スムーズ◎</button>
+          <button type="button" class="choice-btn" data-val="少し迷った△">少し迷った△</button>
+          <button type="button" class="choice-btn" data-val="崩れた×">崩れた×</button>
         </div>
       </div>
 
-      <!-- AW 実測キャリーメモ -->
+      <!-- 5. カード④：AWアプローチ（60球・最後） -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">AW 実測キャリーメモ</h2>
-          <span class="badge badge-green">目標差分を自動表示</span>
+          <h2 class="card-title">④ AWアプローチ（最後）</h2>
+          <span class="badge badge-green">60球</span>
         </div>
-        <div id="aw-carry-inputs" class="aw-carry-list"></div>
+
+        <div class="point-box">
+          <strong>構え：</strong>最短グリップ（120ydのみ指2本短く）・左足6:4・フィニッシュ位置で止める<br>
+          <strong>振り幅：</strong>50yd(8-4/足幅靴1足) / 80yd(8-4) / 100yd(9-3) / 120yd(10-2)
+        </div>
+
+        <span class="field-label">実測キャリー（入力で目標差分 ±yd を自動表示）</span>
+        <div id="aw-inputs-wrap" class="aw-list"></div>
+
+        <span class="field-label">シャンク・トップが出たか</span>
+        <div class="btn-group-2" id="aw-miss-group">
+          <button type="button" class="choice-btn" data-val="なし◎">なし◎</button>
+          <button type="button" class="choice-btn" data-val="少し出た△">少し出た△</button>
+        </div>
       </div>
 
-      <!-- 次回試すこと＆保存 -->
+      <!-- 6. 振り返り・保存カード -->
       <div class="card">
-        <div class="next-focus-card">
-          <label class="field-label" for="input-next-focus" style="color: var(--green-900); font-size:0.84rem;">
-            ★ 次回試すこと「1つだけ」（次回の最優先テーマに表示）
+        <div style="margin-bottom: 12px;">
+          <label class="field-label" for="input-best">今日一番よかったこと（1行）</label>
+          <input type="text" id="input-best" class="input-control" placeholder="例：9iを最初に打ったらシャンクが一度も出なかった">
+        </div>
+
+        <div class="next-focus-box">
+          <label class="field-label" for="input-next-focus" style="color:var(--green-dark); font-size:0.84rem;">
+            ★ 次回試すこと（1つだけ）
           </label>
-          <input type="text" id="input-next-focus" class="input-control" placeholder="例：DRは空中で本来のスクエア1秒確認を徹底する">
+          <input type="text" id="input-next-focus" class="input-control" placeholder="例：DRは空中でスクエア1秒確認を徹底する">
         </div>
 
-        <div style="margin-bottom: 14px;">
-          <label class="field-label" for="input-memo">今日のひとことメモ</label>
-          <textarea id="input-memo" class="input-control" placeholder="気づき・良かった点・違和感など"></textarea>
-        </div>
-
-        <button type="button" class="btn btn-primary" onclick="saveLog()">
+        <button type="button" class="btn btn-primary" onclick="savePracticeLog()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          この練習を記録する
+          この日の練習を記録する
         </button>
       </div>
     </section>
@@ -1184,17 +1192,11 @@
          ================================================= -->
     <section id="tab-history" class="tab-panel">
 
-      <!-- 上部ツールバー -->
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
-        <h2 class="card-title" style="font-size:1.05rem;">練習の推移と履歴</h2>
-        <button type="button" class="btn btn-outline btn-sm" onclick="insertDemoData()">デモデータ投入</button>
-      </div>
-
-      <!-- サマリーカード -->
-      <div class="stat-grid">
+      <!-- サマリーカード3つ -->
+      <div class="stat-grid-3">
         <div class="stat-card">
           <div class="stat-label">累計練習回数</div>
-          <div id="stat-sessions" class="stat-val">0回</div>
+          <div id="stat-count" class="stat-val">0回</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">累計球数</div>
@@ -1202,11 +1204,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">直近DR理想率</div>
-          <div id="stat-latest-dr" class="stat-val">--%</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">80%合格回数</div>
-          <div id="stat-pass-count" class="stat-val">0回</div>
+          <div id="stat-dr-rate" class="stat-val">--%</div>
         </div>
       </div>
 
@@ -1219,158 +1217,134 @@
         <div id="dr-chart-wrap" style="overflow-x:auto;"></div>
       </div>
 
-      <!-- AW 実測キャリー目標差分テーブル -->
+      <!-- AW実測キャリーの目標差分テーブル -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">AW 実測キャリー 目標差分</h2>
+          <h2 class="card-title">AW実測キャリー 目標差分</h2>
         </div>
         <table class="data-table">
           <thead>
             <tr>
               <th>目標</th>
               <th>最新実測</th>
-              <th>最新差分</th>
-              <th>平均実測</th>
+              <th>差分</th>
+              <th>直近平均</th>
             </tr>
           </thead>
           <tbody id="aw-summary-tbody"></tbody>
         </table>
       </div>
 
-      <!-- 過去の練習履歴一覧 -->
+      <!-- 過去の練習記録一覧 -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">過去の練習履歴</h2>
+          <h2 class="card-title">過去の練習記録</h2>
         </div>
         <div id="history-list"></div>
       </div>
 
-      <!-- バックアップ＆データ管理 -->
+      <!-- データ管理セクション -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">バックアップ＆データ管理</h2>
+          <h2 class="card-title">データ管理・バックアップ</h2>
         </div>
-        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0; margin-bottom:12px;">
-          iPhoneのスタンドアロン環境でも確実にバックアップできるよう、ファイル保存とテキストコピーの両方に対応しています。
-        </p>
         <div class="backup-grid">
-          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="exportJsonFile()">JSONファイル出力</button>
-          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="copyJsonBackup()">JSONテキストをコピー</button>
-          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="document.getElementById('import-file-input').click()">JSONファイル読込</button>
-          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="openPasteImportModal()">テキスト貼り付け復元</button>
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="insertDemoData()">デモデータ投入</button>
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="exportJsonFile()">JSONエクスポート（DL）</button>
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="copyJsonBackup()">JSONテキストコピー</button>
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="openPasteImportModal()">JSONインポート（復元）</button>
         </div>
-        <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="importJsonFile(event)">
       </div>
     </section>
 
     <!-- =================================================
-         タブ3：即席リセット
+         タブ3：即席リセット（迷ったらここだけ見る）
          ================================================= -->
     <section id="tab-reset" class="tab-panel">
 
-      <!-- 1. SIM2 Max ドライバー固定レシピ -->
+      <!-- カード1：9番アイアン -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">1. SIM2 Max ドライバー固定レシピ</h2>
-          <span class="badge badge-gold">9.0° / HIGHER -1 (10.5°)</span>
+          <h2 class="card-title">1. 9番アイアン（シャンク・ダフリ対策）</h2>
         </div>
-
-        <div class="recipe-grid">
-          <div class="recipe-item">
-            <strong>アドレス固定ルーティン</strong>
-            ティー1/2・左足かかと内側・靴1/2足離れ・空中でスコアライン基準の本来のスクエアを1秒確認・体重5:5・右肩スクエア・膝は突っ張りを軽く緩める程度
+        <div class="reset-list">
+          <div class="reset-item">
+            <div class="reset-symptom">シャンクが出たら</div>
+            <p class="reset-action">靴半足分離れて「フェース先端（トゥ）」に合わせ、9時-3時で3球打つ</p>
           </div>
-          <div class="recipe-item">
-            <strong>入り方とスイング</strong>
-            10時−2時を2〜3球 → 8時前傾平行・胸を回して11時トップ → 沈み込み/早めの蹴りなし → フルフィニッシュで左足2秒静止
+          <div class="reset-item">
+            <div class="reset-symptom">ダフリ・青い帯が濃い</div>
+            <p class="reset-action">左足6:4・ボール半個右・ボールの左側面を見る</p>
           </div>
-          <div class="recipe-item" style="grid-column: 1 / -1;">
-            <strong>コース狙い所</strong>
-            5〜10ydの軽いフェード前提で「フェアウェイ左寄り」へ打ち出す（真っすぐでも左端、フェードすれば中央）
+          <div class="reset-item">
+            <div class="reset-symptom">トップが出る</div>
+            <p class="reset-action">打ったあとボールがあった場所を1秒見続ける</p>
           </div>
-        </div>
-
-        <div class="fix-card">
-          <div class="fix-title">▶ 大きめ右スライス</div>
-          <p class="fix-body">①空中で本来のスクエアを1秒確認・右肩が前に出ていないかチェック ②立ち位置が近づいていないか確認 ③握りは変えずフォローを「時計の12時半〜1時方向」へ</p>
-        </div>
-        <div class="fix-card">
-          <div class="fix-title">▶ 左ひっかけ・チーピン</div>
-          <p class="fix-body">①「10時−2時」を2球挟んでゆったりしたテンポに戻す ②靴1/2足離れ＆8時前傾平行を確認 ③手先を止めずフルフィニッシュまで胸を回し切る</p>
-        </div>
-        <div class="fix-card">
-          <div class="fix-title">▶ 弾道が低い・ゴロ</div>
-          <p class="fix-body">①「蹴る」意識を抜いて膝の上下動を抑える ②2時で減速せず、胸を回した11時トップからフルフィニッシュまで振り切る</p>
-        </div>
-        <div class="fix-card">
-          <div class="fix-title">▶ ダフリ感・テンプラ気味</div>
-          <p class="fix-body">①「沈む」意識を完全に外し、膝は突っ張りを軽く緩める程度に直す ②ティー高さ1/2を再確認し、前傾の高さを変えずに振る</p>
-        </div>
-        <div class="fix-card" style="margin-bottom:0;">
-          <div class="fix-title">▶ 左右上下にバラつく</div>
-          <p class="fix-body">余計な意識をすべて外し、「9時−3時を2球 → 10時−2時を2球 → 同じテンポでフル（左足2秒静止）」の順で芯とテンポだけ再セット</p>
         </div>
       </div>
 
-      <!-- 2. 9番アイアン リセット -->
+      <!-- カード2：SIM2 MAX ドライバー -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">2. 9番アイアン（基準クラブ）リセット</h2>
-          <span class="badge badge-green">低く乾いた音</span>
+          <h2 class="card-title">2. SIM2 MAX ドライバー（出球別1行リセット）</h2>
         </div>
-        <div class="recipe-grid">
-          <div class="recipe-item">
-            <strong>基本セットアップ</strong>
-            左足体重6:4・ボール中央〜半個右・7〜8割スリークォーター・左足に乗って2秒静止
+        <div class="reset-list">
+          <div class="reset-item">
+            <div class="reset-symptom">大スライス</div>
+            <p class="reset-action">空中スクエア1秒確認＋右肩を前に出さない（直らなければ12時半〜1時へ振る）</p>
           </div>
-          <div class="recipe-item">
-            <strong>隠れダフリ（青い帯）矯正</strong>
-            ボール後方5〜10cmに目印（タオル等）を置くダフリ検知ドリル。下から2〜4本目の溝・低く乾いた音を確認
+          <div class="reset-item">
+            <div class="reset-symptom">左ひっかけ</div>
+            <p class="reset-action">「10時-2時」を2球挟んでテンポを戻す＋立ち位置（靴半足分離れ）確認</p>
           </div>
-        </div>
-        <div class="fix-card" style="margin-bottom:0;">
-          <div class="fix-title">▶ 左への引っかかりが出たとき</div>
-          <p class="fix-body">フルスイングを止めてハーフショットに戻し、テークバックでフェースが被りすぎていないか（前傾と平行か）を確認する。</p>
+          <div class="reset-item">
+            <div class="reset-symptom">低弾道・ゴロ</div>
+            <p class="reset-action">「蹴る」意識を外し、2時で止めずフルフィニッシュまで振り切る</p>
+          </div>
+          <div class="reset-item">
+            <div class="reset-symptom">ダフリ・テンプラ</div>
+            <p class="reset-action">「沈む」意識を外し、膝は突っ張りを軽く緩める程度に戻す</p>
+          </div>
+          <div class="reset-item">
+            <div class="reset-symptom">左右にバラつく</div>
+            <p class="reset-action">9時-3時(2球) → 10時-2時(2球) → 同じテンポでフル(2秒静止)</p>
+          </div>
         </div>
       </div>
 
-      <!-- 3. AW リセット -->
+      <!-- カード3：AWアプローチ -->
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title">3. AW（距離軸・50〜120yd）リセット</h2>
-          <span class="badge badge-green">握り×振り幅</span>
+          <h2 class="card-title">3. AWアプローチ（ミス防止）</h2>
         </div>
+        <div class="reset-list">
+          <div class="reset-item">
+            <div class="reset-symptom">50ydでシャンク</div>
+            <p class="reset-action">足幅を靴1足分に広げ、ボール半個離れてトゥ寄りに構え、8時-4時で振り切る</p>
+          </div>
+          <div class="reset-item">
+            <div class="reset-symptom">グリーン奥へ大オーバー</div>
+            <p class="reset-action">手で加減せず、さらに短く握ってフィニッシュの手の位置で止める</p>
+          </div>
+        </div>
+      </div>
 
-        <table class="data-table" style="margin-bottom: 12px;">
-          <thead>
-            <tr>
-              <th>距離目安</th>
-              <th>グリップ</th>
-              <th>振り幅・意識</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>120yd</strong></td><td>指2本短く</td><td>10時−2時</td></tr>
-            <tr><td><strong>100yd</strong></td><td>最短（境目）</td><td>9時−3時</td></tr>
-            <tr><td><strong>80yd</strong></td><td>最短（境目）</td><td>8時−4時</td></tr>
-            <tr><td><strong>50yd以下</strong></td><td>最短（境目）</td><td>落とし所（キャリー）集中</td></tr>
-          </tbody>
-        </table>
-
-        <div class="advice-box" style="margin-bottom:0;">
-          <div class="advice-title">⚡ 50ydシャンク即席リセット</div>
-          <div>
-            1. 足幅を<strong>靴1〜1.5足分</strong>に広げる（ボール1個分だと前へ突っ込みやすい）<br>
-            2. <strong>ボール1個分離れて</strong>立ち、フェース先端（トゥ側）にセットする<br>
-            3. <strong>2球並べ外側ブロックドリル</strong>：打つ球の外側に目印を置き、当てずに手前だけ打つ<br>
-            4. <strong>8時−4時</strong>の振り幅でインパクトを緩めず振り切る
+      <!-- カード4：自宅5分パター -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">4. 自宅5分パター（毎日）</h2>
+        </div>
+        <div class="reset-list">
+          <div class="reset-item">
+            <div class="reset-symptom">毎日のルーティン（36パット目標）</div>
+            <p class="reset-action">90cm〜1mをクロスハンド等で10球連続イン</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 固定ボトムナビゲーション -->
+  <!-- 下部固定タブバー -->
   <nav class="bottom-nav" aria-label="メインナビゲーション">
     <button type="button" class="nav-btn active" data-tab="record" onclick="switchTab('record')">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -1389,21 +1363,26 @@
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- PWA / ホーム画面追加ガイドモーダル -->
+  <!-- ホーム画面追加・GitHub Pages更新手順モーダル -->
   <div id="pwa-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('pwa-modal')">
     <div class="modal-box">
-      <h3 class="modal-title">📱 アプリ起動状態＆ホーム画面追加ガイド</h3>
-      <p id="pwa-modal-status" class="modal-text" style="font-weight:700; color:var(--green-800);"></p>
-      <div style="background:#f8fafc; border:1px solid var(--border-light); border-radius:10px; padding:12px; font-size:0.82rem; color:var(--text-sub); margin-bottom:12px;">
-        <strong>iPhone（Safari）でホーム画面に追加する手順：</strong><br>
-        1. GitHub Pagesなどの固定URLをSafariで開く<br>
-        2. 画面下部の「共有ボタン（□に↑）」をタップ<br>
-        3. 「ホーム画面に追加」→ 右上の「追加」をタップ
+      <h3 class="modal-title">📱 ホーム画面追加＆GitHub Pages更新手順</h3>
+      <p id="pwa-modal-status" class="modal-text" style="font-weight:700; color:var(--green-dark);"></p>
+      <div style="background:#F6F8F5; border:1px solid var(--border-light); border-radius:10px; padding:12px; font-size:0.81rem; color:var(--text-sub); margin-bottom:10px;">
+        <strong>iPhone（Safari）でホーム画面に追加：</strong><br>
+        1. GitHub Pagesの公開URLをSafariで開く<br>
+        2. 画面下部の共有ボタン（□に↑）をタップ<br>
+        3. 「ホーム画面に追加」→ 右上の「追加」
       </div>
-      <div style="background:#fffbeb; border:1px solid var(--gold-300); border-radius:10px; padding:12px; font-size:0.8rem; color:#78350f;">
-        <strong>⚠ データを守るための注意点：</strong><br>
-        ・iPhoneではSafariタブとホーム画面アプリで保存領域が分かれるため、<strong>追加後は毎回ホーム画面のアイコンから開いて記録</strong>してください。<br>
-        ・ときどき「履歴・推移」タブのJSONコピー等でバックアップしておくと安心です。
+      <div style="background:#F6F8F5; border:1px solid var(--border-light); border-radius:10px; padding:12px; font-size:0.81rem; color:var(--text-sub); margin-bottom:10px;">
+        <strong>GitHub Pagesのアプリを最新版に更新：</strong><br>
+        1. SafariでGitHubのリポジトリ内 <code>index.html</code> を開く<br>
+        2. 右上の鉛筆アイコン（Edit）をタップ<br>
+        3. 全選択して新しいHTMLを貼り付け → 「Commit changes」<br>
+        ※1〜2分後にホーム画面アプリを再起動すると反映されます。
+      </div>
+      <div style="background:var(--gold-pale); border:1px solid var(--gold-border); border-radius:10px; padding:10px; font-size:0.78rem; color:#78350F;">
+        ※記録は端末内に保存されます。追加後は毎回ホーム画面アイコンから開いて記録してください。
       </div>
       <div class="modal-actions">
         <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('pwa-modal')">閉じる</button>
@@ -1411,12 +1390,12 @@
     </div>
   </div>
 
-  <!-- テキスト貼り付けインポートモーダル -->
+  <!-- JSONインポート（貼り付け復元）モーダル -->
   <div id="import-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('import-modal')">
     <div class="modal-box">
-      <h3 class="modal-title">JSONテキストから復元</h3>
-      <p class="modal-text">バックアップしておいたJSONテキストを貼り付けて「復元する」を押してください。</p>
-      <textarea id="import-paste-area" class="input-control" style="min-height:140px; font-size:0.78rem;" placeholder='[{"id":"...","date":"2026-12-20",...}]'></textarea>
+      <h3 class="modal-title">JSONインポート（貼り付け復元）</h3>
+      <p class="modal-text">コピーしておいたJSONテキストを貼り付けて「復元する」を押してください。</p>
+      <textarea id="import-paste-area" class="input-control" style="min-height:130px; font-size:0.78rem;" placeholder='[{"id":"...","date":"2026-12-27",...}]'></textarea>
       <div class="modal-actions">
         <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('import-modal')">キャンセル</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="executePasteImport()">復元する</button>
@@ -1438,34 +1417,40 @@
 
   <script>
     /* =========================================
-       定数・マスタデータ
+       定数・マスタ定義
        ========================================= */
-    const STORAGE_KEY = 'golf_practice_memo_pwa_v1';
+    const STORAGE_KEY = 'golf_practice_logs_v2';
+    const LEGACY_KEYS = ['golf_practice_memo_pwa_v1'];
 
-    const MENU_ITEMS = [
-      { id: 'm0', name: '0. 準備運動・素振り', desc: '5分・股関節と肩甲骨をほぐす', balls: 0 },
-      { id: 'm1', name: '1. AW ショート（50yd以下）', desc: '15分・10-15yd / 30yd / 50yd', balls: 30 },
-      { id: 'm2', name: '2. AW 距離打ち分け（60〜120yd＋フル）', desc: '15分・キャリー確認', balls: 30 },
-      { id: 'm3', name: '3. 9番アイアン 基準クラブ', desc: '20分・ハーフ15球＋フル30球', balls: 45 },
-      { id: 'm4', name: '4. SIM2 Max ドライバー', desc: '17分・10-2時確認＋フル', balls: 25 },
-      { id: 'm5', name: '5. 仮想ラウンド 6ホール', desc: '15分・Par4×4・Par5×2', balls: 20 },
-      { id: 'm6', name: '6. 振り返り・1行メモ', desc: '3分・次回試すこと1つ決定', balls: 0 }
+    // 練習メニュー（順番厳守：9i → DR → 仮想ラウンド → AW）
+    const MENU_BLOCKS = [
+      { id: 'b1', name: '① 9番アイアン', desc: 'ハーフ15球 → 7〜8割ショット20球', balls: 35 },
+      { id: 'b2', name: '② SIM2 MAX DR', desc: '10時-2時 5球 → フル25球（後半10球は1球ずつ構え直し）', balls: 30 },
+      { id: 'b3', name: '③ 仮想ラウンド', desc: 'DR→9i→AWを1球ずつ持ち替え（8セット＋1球）', balls: 25 },
+      { id: 'b4', name: '④ AWアプローチ', desc: '50yd 15球 → 80/100/120yd 各10球 → ランダム15球', balls: 60 }
     ];
 
     const DR_TYPES = [
-      { key: 'ideal', label: 'まっすぐ・軽いフェード（理想）', isIdeal: true },
-      { key: 'slice', label: '大きめ右スライス', advice: '空中で本来のスクエアを1秒確認・右肩スクエアを意識し、フォローを「時計の12時半〜1時方向」へ押し出しましょう。' },
-      { key: 'hook', label: '左ひっかけ・チーピン', advice: '「10時−2時」を2球挟んでテンポを戻し、靴1/2足離れ・8時前傾平行を確認して胸を回し切りましょう。' },
-      { key: 'low', label: '低弾道・ゴロ', advice: '「蹴る」意識を抜いて上下動を抑え、2時で止めずに11時トップからフルフィニッシュまで振り切りましょう。' },
-      { key: 'fat', label: 'ダフリ・テンプラ気味', advice: '「沈む」意識を外し、膝は突っ張りを軽く緩める程度に。ティー高さ1/2を再確認して前傾を保ちましょう。' }
+      { key: 'ideal', label: '理想（ストレート〜軽フェード）', isIdeal: true },
+      { key: 'slice', label: '大スライス', advice: '空中スクエア1秒確認＋右肩を前に出さない（直らなければ12時半〜1時へ振る）' },
+      { key: 'hook', label: '左ひっかけ', advice: '「10時-2時」を2球挟んでテンポを戻す＋立ち位置（靴半足分離れ）確認' },
+      { key: 'lowFat', label: '低弾道・ダフリ', advice: '「蹴る・沈む」意識を外し、膝ゆるめでフルフィニッシュまで振り切る' }
     ];
 
-    const AW_TARGETS = [30, 50, 80, 100, 120];
+    const AW_TARGETS = [50, 80, 100, 120];
 
     /* =========================================
-       状態管理
+       アプリ状態
        ========================================= */
-    let state = createInitialState();
+    let formState = {
+      menuDone: [],
+      i9Sole: '',
+      i9Tags: [],
+      drCounts: { ideal: 0, slice: 0, hook: 0, lowFat: 0 },
+      faceMarks: [],
+      vrFeel: '',
+      awMiss: ''
+    };
     let pendingDeleteId = null;
 
     function getTodayStr() {
@@ -1473,144 +1458,130 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function createInitialState() {
-      return {
-        menuDone: [],
-        drCounts: { ideal: 0, slice: 0, hook: 0, low: 0, fat: 0 },
-        faceMarks: [], // {x, y} in SVG viewBox (0..300, 0..175)
-        drSoleScuff: false,
-        i9Sole: '',
-        i9Height: '',
-        i9Feel: ''
-      };
-    }
-
     /* =========================================
-       PWAアイコン＆Manifest動的生成・初期化
+       PWAアプリアイコン & Manifest 動的生成
        ========================================= */
-    function generatePwaIconDataUrl(size) {
+    function generateIconPng(size) {
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
 
-      // 背景グラデーション（深いゴルフグリーン）
       const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, '#14532d');
-      grad.addColorStop(1, '#166534');
+      grad.addColorStop(0, '#1B5E20');
+      grad.addColorStop(1, '#2E7D32');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, size, size);
 
-      // グリーンの丘モチーフ
-      ctx.fillStyle = '#10b981';
-      ctx.globalAlpha = 0.28;
+      // グリーンの丘
+      ctx.fillStyle = '#66BB6A';
+      ctx.globalAlpha = 0.25;
       ctx.beginPath();
-      ctx.ellipse(size * 0.5, size * 0.88, size * 0.52, size * 0.24, 0, 0, Math.PI * 2);
+      ctx.ellipse(size * 0.5, size * 0.88, size * 0.54, size * 0.24, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
 
       // カップ
-      ctx.fillStyle = '#052e16';
+      ctx.fillStyle = '#0D3310';
       ctx.beginPath();
-      ctx.ellipse(size * 0.36, size * 0.78, size * 0.1, size * 0.038, 0, 0, Math.PI * 2);
+      ctx.ellipse(size * 0.36, size * 0.76, size * 0.1, size * 0.036, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // ピン（ポール）
-      ctx.strokeStyle = '#ffffff';
+      // ピン
+      ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = size * 0.032;
       ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(size * 0.36, size * 0.78);
-      ctx.lineTo(size * 0.36, size * 0.22);
+      ctx.moveTo(size * 0.36, size * 0.76);
+      ctx.lineTo(size * 0.36, size * 0.2);
       ctx.stroke();
 
-      // フラッグ（ゴールド）
-      ctx.fillStyle = '#fbbf24';
+      // フラッグ
+      ctx.fillStyle = '#FBC02D';
       ctx.beginPath();
-      ctx.moveTo(size * 0.37, size * 0.22);
-      ctx.lineTo(size * 0.72, size * 0.33);
-      ctx.lineTo(size * 0.37, size * 0.44);
+      ctx.moveTo(size * 0.37, size * 0.2);
+      ctx.lineTo(size * 0.72, size * 0.31);
+      ctx.lineTo(size * 0.37, size * 0.42);
       ctx.closePath();
       ctx.fill();
 
-      // ゴルフボール
-      ctx.fillStyle = '#ffffff';
+      // ボール
+      ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
-      ctx.arc(size * 0.67, size * 0.72, size * 0.095, 0, Math.PI * 2);
+      ctx.arc(size * 0.67, size * 0.7, size * 0.092, 0, Math.PI * 2);
       ctx.fill();
 
-      // 「<100」テキスト
-      ctx.fillStyle = '#ecfdf5';
-      ctx.font = `800 ${Math.round(size * 0.14)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      // テキスト
+      ctx.fillStyle = '#E8F5E9';
+      ctx.font = `800 ${Math.round(size * 0.135)}px -apple-system, BlinkMacSystemFont, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.fillText('100切り', size * 0.5, size * 0.94);
+      ctx.fillText('100切り', size * 0.5, size * 0.93);
 
       return canvas.toDataURL('image/png');
     }
 
-    function setupPwaAssets() {
+    function initPwa() {
       try {
-        const icon180 = generatePwaIconDataUrl(180);
-        const icon512 = generatePwaIconDataUrl(512);
+        const icon180 = generateIconPng(180);
+        const icon512 = generateIconPng(512);
+        const appleLink = document.getElementById('apple-touch-icon');
+        if (appleLink) appleLink.href = icon180;
 
-        const appleIcon = document.getElementById('apple-touch-icon');
-        if (appleIcon) appleIcon.href = icon180;
-
-        const manifestObj = {
-          name: 'ゴルフ練習メモ - 100切りトラッカー',
-          short_name: 'ゴルフ練習メモ',
+        const manifest = {
+          name: 'Golf Practice 100切り記録',
+          short_name: 'Golf Practice',
           display: 'standalone',
           start_url: './',
-          theme_color: '#14532d',
-          background_color: '#f8fafc',
+          theme_color: '#1B5E20',
+          background_color: '#F6F8F5',
           icons: [
             { src: icon180, sizes: '180x180', type: 'image/png' },
             { src: icon512, sizes: '512x512', type: 'image/png' }
           ]
         };
-        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(blob);
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
         const manifestLink = document.getElementById('web-manifest');
-        if (manifestLink) manifestLink.href = manifestUrl;
+        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
 
-        // スタンドアロン起動判定
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        const statusBtn = document.getElementById('pwa-status-btn');
-        const statusLabel = document.getElementById('pwa-status-label');
+        const badge = document.getElementById('pwa-badge');
+        const label = document.getElementById('pwa-badge-label');
         const modalStatus = document.getElementById('pwa-modal-status');
 
         if (isStandalone) {
-          statusBtn.classList.add('standalone');
-          statusLabel.textContent = 'スタンドアロン起動中';
-          modalStatus.textContent = '✅ 現在、ホーム画面からネイティブアプリ風（スタンドアロン）で起動しています。記録はこのアプリ内に保存されます。';
+          badge.classList.add('standalone');
+          label.textContent = 'PWA起動中';
+          modalStatus.textContent = '✅ 現在、ホーム画面からPWA（全画面アプリ）として起動しています。';
         } else {
-          statusLabel.textContent = 'ブラウザ起動中';
-          modalStatus.textContent = '🌐 現在、通常のブラウザで起動しています。ホーム画面に追加して起動すると全画面で快適に利用できます。';
+          label.textContent = 'ブラウザ表示';
+          modalStatus.textContent = '🌐 現在、通常のブラウザで表示しています。ホーム画面に追加すると全画面で使えます。';
         }
       } catch (e) {
-        console.error('PWA setup error:', e);
+        console.error('PWA init error:', e);
       }
     }
 
     /* =========================================
-       アプリ初期化
+       初期化
        ========================================= */
     window.onload = function() {
-      setupPwaAssets();
+      initPwa();
+      migrateLegacyDataIfNeeded();
       document.getElementById('input-date').value = getTodayStr();
       renderMenuChecklist();
       renderDrCounters();
       renderAwInputs();
-      bindChipGroup('i9-sole-group', 'i9Sole');
-      bindChipGroup('i9-height-group', 'i9Height');
-      bindChipGroup('i9-feel-group', 'i9Feel');
-      bindFaceSvgClick();
-      updateTodayReminder();
+      bindSingleChoice('i9-sole-group', 'i9Sole');
+      bindMultiTags('i9-tags-group', 'i9Tags');
+      bindSingleChoice('vr-feel-group', 'vrFeel');
+      bindSingleChoice('aw-miss-group', 'awMiss');
+      bindFaceSvg();
+      updateReminderBanner();
       renderHistoryTab();
     };
 
     /* =========================================
-       タブ切替・モーダル・トースト
+       タブ・モーダル・トースト
        ========================================= */
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -1620,17 +1591,17 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openPwaModal() {
-      document.getElementById('pwa-modal').classList.add('open');
-    }
-
-    function openPasteImportModal() {
-      document.getElementById('import-paste-area').value = '';
-      document.getElementById('import-modal').classList.add('open');
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
     }
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
+    }
+
+    function openPasteImportModal() {
+      document.getElementById('import-paste-area').value = '';
+      openModal('import-modal');
     }
 
     let toastTimer = null;
@@ -1639,16 +1610,16 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     /* =========================================
-       タブ1：UI構築とインタラクション
+       タブ1：UI構築 & 操作
        ========================================= */
     function renderMenuChecklist() {
       const list = document.getElementById('menu-list');
       list.innerHTML = '';
-      MENU_ITEMS.forEach(item => {
+      MENU_BLOCKS.forEach(item => {
         const div = document.createElement('div');
         div.className = 'menu-item';
         div.innerHTML = `
@@ -1660,12 +1631,12 @@
           <span class="menu-balls">${item.balls}球</span>
         `;
         div.addEventListener('click', () => {
-          const idx = state.menuDone.indexOf(item.id);
+          const idx = formState.menuDone.indexOf(item.id);
           if (idx === -1) {
-            state.menuDone.push(item.id);
+            formState.menuDone.push(item.id);
             div.classList.add('done');
           } else {
-            state.menuDone.splice(idx, 1);
+            formState.menuDone.splice(idx, 1);
             div.classList.remove('done');
           }
           updateMenuProgress();
@@ -1675,42 +1646,66 @@
     }
 
     function updateMenuProgress() {
-      const doneCount = state.menuDone.length;
-      const pct = Math.round((doneCount / MENU_ITEMS.length) * 100);
-      const doneBalls = MENU_ITEMS.filter(m => state.menuDone.includes(m.id)).reduce((s, m) => s + m.balls, 0);
-      document.getElementById('menu-count-text').textContent = `${doneCount} / ${MENU_ITEMS.length} 項目完了`;
+      const doneBalls = MENU_BLOCKS
+        .filter(b => formState.menuDone.includes(b.id))
+        .reduce((sum, b) => sum + b.balls, 0);
+      const pct = Math.round((doneBalls / 150) * 100);
+      document.getElementById('menu-balls-text').textContent = `完了 ${doneBalls} / 150球`;
       document.getElementById('menu-pct-text').textContent = `${pct}%`;
       document.getElementById('menu-progress-fill').style.width = `${pct}%`;
-      document.getElementById('menu-balls-badge').textContent = `消化 ${doneBalls} / 150球`;
+    }
+
+    function bindSingleChoice(groupId, stateKey) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          formState[stateKey] = btn.dataset.val;
+        });
+      });
+    }
+
+    function bindMultiTags(groupId, stateKey) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll('.tag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.val;
+          const idx = formState[stateKey].indexOf(val);
+          if (idx === -1) {
+            formState[stateKey].push(val);
+            btn.classList.add('selected');
+          } else {
+            formState[stateKey].splice(idx, 1);
+            btn.classList.remove('selected');
+          }
+        });
+      });
     }
 
     function renderDrCounters() {
       const wrap = document.getElementById('dr-counters');
-      wrap.innerHTML = '';
-      DR_TYPES.forEach(t => {
-        const row = document.createElement('div');
-        row.className = `counter-row ${t.isIdeal ? 'ideal' : ''}`;
-        row.innerHTML = `
+      wrap.innerHTML = DR_TYPES.map(t => `
+        <div class="counter-row ${t.isIdeal ? 'ideal' : ''}">
           <span class="counter-label">${t.label}</span>
           <div class="counter-btns">
             <button type="button" class="cnt-btn" onclick="adjustDr('${t.key}', -1)">−</button>
             <span class="cnt-val" id="dr-cnt-${t.key}">0</span>
             <button type="button" class="cnt-btn" onclick="adjustDr('${t.key}', 1)">＋</button>
           </div>
-        `;
-        wrap.appendChild(row);
-      });
+        </div>
+      `).join('');
     }
 
     function adjustDr(key, delta) {
-      state.drCounts[key] = Math.max(0, state.drCounts[key] + delta);
-      document.getElementById(`dr-cnt-${key}`).textContent = state.drCounts[key];
+      formState.drCounts[key] = Math.max(0, formState.drCounts[key] + delta);
+      document.getElementById(`dr-cnt-${key}`).textContent = formState.drCounts[key];
       updateDrStats();
     }
 
     function updateDrStats() {
-      const c = state.drCounts;
-      const total = c.ideal + c.slice + c.hook + c.low + c.fat;
+      const c = formState.drCounts;
+      const total = c.ideal + c.slice + c.hook + c.lowFat;
       document.getElementById('dr-total-label').textContent = `計測合計: ${total}球`;
 
       const rateEl = document.getElementById('dr-rate-val');
@@ -1740,57 +1735,49 @@
 
       if (maxMiss && maxCnt > 0) {
         adviceBox.style.display = 'block';
-        adviceText.innerHTML = `<strong>${maxMiss.label}（${maxCnt}球）への修正：</strong><br>${maxMiss.advice}`;
+        adviceText.textContent = `${maxMiss.label}最多 → ${maxMiss.advice}`;
       } else {
         adviceBox.style.display = 'none';
       }
     }
 
-    /* SVGフェース打点マップ */
-    function bindFaceSvgClick() {
+    /* SVG打点マップ */
+    function bindFaceSvg() {
       const svg = document.getElementById('dr-face-svg');
       svg.addEventListener('click', function(e) {
         const rect = svg.getBoundingClientRect();
         const x = Math.round(((e.clientX - rect.left) / rect.width) * 300);
         const y = Math.round(((e.clientY - rect.top) / rect.height) * 175);
-        state.faceMarks.push({ x, y });
+        formState.faceMarks.push({ x, y });
         renderFaceMarks();
       });
     }
 
     function renderFaceMarks() {
       const layer = document.getElementById('dr-face-marks-layer');
-      layer.innerHTML = state.faceMarks.map(m =>
-        `<circle cx="${m.x}" cy="${m.y}" r="7.5" fill="rgba(239,68,68,0.85)" stroke="#ffffff" stroke-width="2"/>`
+      layer.innerHTML = formState.faceMarks.map(m =>
+        `<circle cx="${m.x}" cy="${m.y}" r="7.5" fill="rgba(229,57,53,0.88)" stroke="#FFFFFF" stroke-width="2"/>`
       ).join('');
     }
 
+    function undoFaceMark() {
+      if (formState.faceMarks.length > 0) {
+        formState.faceMarks.pop();
+        renderFaceMarks();
+      }
+    }
+
     function clearFaceMarks() {
-      state.faceMarks = [];
+      formState.faceMarks = [];
       renderFaceMarks();
     }
 
-    function toggleDrSole() {
-      state.drSoleScuff = !state.drSoleScuff;
-      document.getElementById('dr-sole-toggle').classList.toggle('done', state.drSoleScuff);
-    }
-
-    function bindChipGroup(groupId, stateKey) {
-      const group = document.getElementById(groupId);
-      group.querySelectorAll('.chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          group.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('selected'));
-          btn.classList.add('selected');
-          state[stateKey] = btn.dataset.val;
-        });
-      });
-    }
-
+    /* AW キャリー入力 */
     function renderAwInputs() {
-      const wrap = document.getElementById('aw-carry-inputs');
+      const wrap = document.getElementById('aw-inputs-wrap');
       wrap.innerHTML = AW_TARGETS.map(t => `
         <div class="aw-row">
-          <span class="aw-target">${t}yd目標</span>
+          <span class="aw-target">${t}yd</span>
           <input type="number" id="aw-in-${t}" class="input-control" placeholder="実測 (yd)" min="0" max="200" oninput="updateAwDiff(${t})">
           <span id="aw-diff-${t}" class="aw-diff">-</span>
         </div>
@@ -1811,8 +1798,45 @@
     }
 
     /* =========================================
-       データ保存・読み込み
+       データ保存・旧キー互換読み込み
        ========================================= */
+    function migrateLegacyDataIfNeeded() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY)) return;
+        for (const oldKey of LEGACY_KEYS) {
+          const raw = localStorage.getItem(oldKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const converted = parsed.map(item => ({
+                id: item.id || ('mig_' + Date.now() + Math.random()),
+                createdAt: item.createdAt || Date.now(),
+                date: item.date || getTodayStr(),
+                balls: Number(item.balls) || 150,
+                i9Sole: item.i9Sole || '',
+                i9Tags: [],
+                i9Memo: item.memo || '',
+                drCounts: item.drCounts || { ideal: 0, slice: 0, hook: 0, lowFat: 0 },
+                drTotal: item.drTotal || 0,
+                drRate: item.drRate !== undefined ? item.drRate : null,
+                drPassed: Boolean(item.drPassed),
+                faceMarks: Array.isArray(item.faceMarks) ? item.faceMarks : [],
+                vrFeel: '',
+                awCarry: item.awCarry || {},
+                awMiss: '',
+                bestThing: '',
+                nextFocus: item.nextFocus || ''
+              }));
+              setLogs(converted);
+              break;
+            }
+          }
+        }
+      } catch (e) {
+        console.error('Migration error:', e);
+      }
+    }
+
     function getLogs() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1823,26 +1847,31 @@
     }
 
     function setLogs(logs) {
-      logs.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : b.createdAt - a.createdAt));
+      logs.sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : (b.createdAt || 0) - (a.createdAt || 0)));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
     }
 
-    function updateTodayReminder() {
+    function updateReminderBanner() {
       const logs = getLogs();
-      const latestWithFocus = logs.find(l => l.nextFocus && l.nextFocus.trim() !== '');
+      const latest = logs.find(l => l.nextFocus && l.nextFocus.trim() !== '');
       const banner = document.getElementById('today-reminder');
-      if (latestWithFocus) {
-        document.getElementById('today-reminder-text').textContent = latestWithFocus.nextFocus;
+      if (latest) {
+        document.getElementById('today-reminder-text').textContent = latest.nextFocus;
         banner.style.display = 'block';
       } else {
         banner.style.display = 'none';
       }
     }
 
-    function saveLog() {
-      const c = state.drCounts;
-      const drTotal = c.ideal + c.slice + c.hook + c.low + c.fat;
+    function savePracticeLog() {
+      const doneBalls = MENU_BLOCKS
+        .filter(b => formState.menuDone.includes(b.id))
+        .reduce((sum, b) => sum + b.balls, 0);
+
+      const c = formState.drCounts;
+      const drTotal = c.ideal + c.slice + c.hook + c.lowFat;
       const drRate = drTotal > 0 ? Math.round((c.ideal / drTotal) * 100) : null;
+
       const awCarry = {};
       AW_TARGETS.forEach(t => {
         const v = document.getElementById(`aw-in-${t}`).value;
@@ -1853,45 +1882,42 @@
         id: 'log_' + Date.now(),
         createdAt: Date.now(),
         date: document.getElementById('input-date').value || getTodayStr(),
-        balls: Number(document.getElementById('input-balls').value) || 0,
-        minutes: Number(document.getElementById('input-minutes').value) || 0,
-        menuDoneCount: state.menuDone.length,
+        balls: doneBalls > 0 ? doneBalls : 150,
+        i9Sole: formState.i9Sole,
+        i9Tags: [...formState.i9Tags],
+        i9Memo: document.getElementById('i9-memo').value.trim(),
         drCounts: { ...c },
         drTotal,
         drRate,
         drPassed: drTotal >= 5 && drRate >= 80,
-        faceMarks: [...state.faceMarks],
-        drSoleScuff: state.drSoleScuff,
-        i9Sole: state.i9Sole,
-        i9Height: state.i9Height,
-        i9Feel: state.i9Feel,
+        faceMarks: [...formState.faceMarks],
+        vrFeel: formState.vrFeel,
         awCarry,
-        nextFocus: document.getElementById('input-next-focus').value.trim(),
-        memo: document.getElementById('input-memo').value.trim()
+        awMiss: formState.awMiss,
+        bestThing: document.getElementById('input-best').value.trim(),
+        nextFocus: document.getElementById('input-next-focus').value.trim()
       };
 
       const logs = getLogs();
       logs.unshift(log);
       setLogs(logs);
-      updateTodayReminder();
+      updateReminderBanner();
       renderHistoryTab();
       showToast('練習記録を保存しました！');
     }
 
     /* =========================================
-       タブ2：履歴・推移レンダリング
+       タブ2：履歴・推移の描画
        ========================================= */
     function renderHistoryTab() {
       const logs = getLogs();
 
-      // サマリーカード
-      document.getElementById('stat-sessions').textContent = `${logs.length}回`;
+      // サマリー3つ
+      document.getElementById('stat-count').textContent = `${logs.length}回`;
       const totalBalls = logs.reduce((s, l) => s + (Number(l.balls) || 0), 0);
       document.getElementById('stat-balls').textContent = `${totalBalls.toLocaleString()}球`;
-      const latestDr = logs.find(l => l.drRate !== null);
-      document.getElementById('stat-latest-dr').textContent = latestDr ? `${latestDr.drRate}%` : '--%';
-      const passCount = logs.filter(l => l.drPassed).length;
-      document.getElementById('stat-pass-count').textContent = `${passCount}回`;
+      const latestDr = logs.find(l => l.drRate !== null && l.drRate !== undefined);
+      document.getElementById('stat-dr-rate').textContent = latestDr ? `${latestDr.drRate}%` : '--%';
 
       renderDrChart(logs);
       renderAwSummaryTable(logs);
@@ -1900,13 +1926,13 @@
 
     function renderDrChart(logs) {
       const wrap = document.getElementById('dr-chart-wrap');
-      const drLogs = logs.filter(l => l.drRate !== null).slice(0, 10).reverse();
+      const drLogs = logs.filter(l => l.drRate !== null && l.drRate !== undefined).slice(0, 10).reverse();
       if (drLogs.length === 0) {
-        wrap.innerHTML = `<div class="empty-state">ドライバーの計測履歴がたまると推移グラフが表示されます。</div>`;
+        wrap.innerHTML = `<div class="empty-state">DRの計測記録がたまると推移グラフが表示されます。</div>`;
         return;
       }
 
-      const W = 520, H = 190, pL = 38, pR = 22, pT = 22, pB = 30;
+      const W = 500, H = 185, pL = 38, pR = 22, pT = 22, pB = 28;
       const plotW = W - pL - pR;
       const plotH = H - pT - pB;
       const getX = i => drLogs.length === 1 ? pL + plotW / 2 : pL + (i / (drLogs.length - 1)) * plotW;
@@ -1916,21 +1942,21 @@
       [0, 50, 80, 100].forEach(v => {
         const y = getY(v);
         const is80 = v === 80;
-        svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="${is80 ? '#d97706' : '#e2e8f0'}" stroke-width="${is80 ? 1.8 : 1}" ${is80 ? 'stroke-dasharray="5 4"' : ''}/>`;
-        svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="${is80 ? '#b45309' : '#64748b'}" font-weight="${is80 ? '800' : '500'}">${v}%</text>`;
+        svg += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="${is80 ? '#D97706' : '#DCE4DD'}" stroke-width="${is80 ? 1.8 : 1}" ${is80 ? 'stroke-dasharray="5 4"' : ''}/>`;
+        svg += `<text x="${pL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="${is80 ? '#B45309' : '#708075'}" font-weight="${is80 ? '800' : '500'}">${v}%</text>`;
       });
 
       if (drLogs.length > 1) {
         const pts = drLogs.map((l, i) => `${getX(i)},${getY(l.drRate)}`).join(' ');
-        svg += `<polyline fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+        svg += `<polyline fill="none" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
       }
 
       drLogs.forEach((l, i) => {
         const x = getX(i), y = getY(l.drRate);
-        const col = l.drRate >= 80 ? '#10b981' : '#14532d';
-        svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="${col}" stroke="#ffffff" stroke-width="2"/>`;
-        svg += `<text x="${x}" y="${y - 10}" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${l.drRate}%</text>`;
-        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${l.date.slice(5)}</text>`;
+        const col = l.drRate >= 80 ? '#43A047' : '#1B5E20';
+        svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="${col}" stroke="#FFFFFF" stroke-width="2"/>`;
+        svg += `<text x="${x}" y="${y - 10}" text-anchor="middle" font-size="11" font-weight="800" fill="#1C261F">${l.drRate}%</text>`;
+        svg += `<text x="${x}" y="${H - 7}" text-anchor="middle" font-size="10" fill="#708075">${String(l.date).slice(5)}</text>`;
       });
       svg += `</svg>`;
       wrap.innerHTML = svg;
@@ -1941,12 +1967,14 @@
       tbody.innerHTML = AW_TARGETS.map(t => {
         const vals = logs.map(l => l.awCarry && l.awCarry[t]).filter(v => typeof v === 'number');
         const latest = vals.length ? vals[0] : null;
-        const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+        const recent = vals.slice(0, 5);
+        const avg = recent.length ? Math.round(recent.reduce((a, b) => a + b, 0) / recent.length) : null;
+
         let diffHtml = '-';
         if (latest !== null) {
           const d = latest - t;
-          const cls = Math.abs(d) <= 5 ? 'color:#059669;font-weight:800;' : 'color:#d97706;font-weight:800;';
-          diffHtml = `<span style="${cls}">${d > 0 ? '+' : ''}${d}yd</span>`;
+          const color = Math.abs(d) <= 5 ? '#1B5E20' : '#B45309';
+          diffHtml = `<span style="color:${color}; font-weight:800;">${d > 0 ? '+' : ''}${d}yd</span>`;
         }
         return `
           <tr>
@@ -1961,12 +1989,12 @@
 
     function renderMiniFaceSvg(marks) {
       const dots = (marks || []).map(m =>
-        `<circle cx="${m.x}" cy="${m.y}" r="9" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>`
+        `<circle cx="${m.x}" cy="${m.y}" r="9" fill="#E53935" stroke="#FFFFFF" stroke-width="2"/>`
       ).join('');
       return `
         <svg viewBox="0 0 300 175" style="width:100%; height:auto; display:block;">
-          <path d="M35,28 C95,10 205,10 265,28 C286,35 292,65 288,105 C284,142 260,158 210,162 C150,167 90,165 45,152 C18,144 12,115 14,78 C16,48 22,33 35,28 Z" fill="#1e293b"/>
-          <circle cx="150" cy="91" r="24" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="5 3"/>
+          <path d="M35,28 C95,10 205,10 265,28 C286,35 292,65 288,105 C284,142 260,158 210,162 C150,167 90,165 45,152 C18,144 12,115 14,78 C16,48 22,33 35,28 Z" fill="#1E2922"/>
+          <circle cx="150" cy="91" r="24" fill="none" stroke="#66BB6A" stroke-width="3" stroke-dasharray="5 3"/>
           ${dots}
         </svg>
       `;
@@ -1975,44 +2003,40 @@
     function renderHistoryList(logs) {
       const wrap = document.getElementById('history-list');
       if (logs.length === 0) {
-        wrap.innerHTML = `<div class="empty-state">まだ履歴がありません。<br>「記録する」タブから保存するか、右上の「デモデータ投入」をお試しください。</div>`;
+        wrap.innerHTML = `<div class="empty-state">まだ記録がありません。<br>「記録する」タブから保存するか、下の「デモデータ投入」をお試しください。</div>`;
         return;
       }
 
-      wrap.innerHTML = logs.map(l => {
-        const awStr = AW_TARGETS.filter(t => l.awCarry && l.awCarry[t] !== undefined).map(t => `${t}→${l.awCarry[t]}`).join(' / ');
-        return `
-          <div class="history-card">
-            <div class="history-top">
-              <div>
-                <span class="history-date">${l.date}</span>
-                <span style="font-size:0.76rem; color:var(--text-muted); margin-left:6px;">${l.balls}球 / ${l.minutes}分</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:6px;">
-                ${l.drRate !== null ? `<span class="badge ${l.drPassed ? 'badge-pass' : 'badge-green'}">DR ${l.drRate}%${l.drPassed ? ' 合格' : ''}</span>` : ''}
-                <button type="button" class="btn btn-danger btn-sm" style="padding:4px 8px; font-size:0.72rem;" onclick="askDelete('${l.id}')">削除</button>
-              </div>
+      wrap.innerHTML = logs.map(l => `
+        <div class="history-card">
+          <div class="history-top">
+            <div>
+              <span class="history-date">${escapeHtml(l.date)}</span>
+              <span style="font-size:0.76rem; color:var(--text-muted); margin-left:6px;">${l.balls || 0}球</span>
             </div>
-            <div class="history-body-grid">
-              <div class="history-meta">
-                <div><strong>9i青帯：</strong>${l.i9Sole || '未記録'} ｜ <strong>打点：</strong>${l.i9Height || '-'}</div>
-                <div><strong>AWキャリー：</strong>${awStr || '未記録'}</div>
-                ${l.memo ? `<div><strong>メモ：</strong>${escapeHtml(l.memo)}</div>` : ''}
-              </div>
-              <div class="mini-face-wrap" title="DR打点マップ">${renderMiniFaceSvg(l.faceMarks)}</div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${l.drRate !== null && l.drRate !== undefined ? `<span class="badge ${l.drPassed ? 'badge-pass' : 'badge-green'}">DR ${l.drRate}%${l.drPassed ? ' 合格' : ''}</span>` : ''}
+              <button type="button" class="btn btn-danger btn-sm" style="padding:4px 8px; font-size:0.72rem;" onclick="askDelete('${l.id}')">削除</button>
             </div>
-            ${l.nextFocus ? `<div class="history-next-pill">★ 次回：${escapeHtml(l.nextFocus)}</div>` : ''}
           </div>
-        `;
-      }).join('');
+          <div class="history-body-grid">
+            <div class="history-meta">
+              <div><strong>9i青い帯：</strong>${escapeHtml(l.i9Sole || '未記録')} ${l.vrFeel ? `｜ <strong>仮想R：</strong>${escapeHtml(l.vrFeel)}` : ''}</div>
+              ${l.bestThing ? `<div><strong>良かった点：</strong>${escapeHtml(l.bestThing)}</div>` : ''}
+            </div>
+            <div class="mini-face-wrap" title="DR打点マップ">${renderMiniFaceSvg(l.faceMarks)}</div>
+          </div>
+          ${l.nextFocus ? `<div class="history-next-pill">★ 次回：${escapeHtml(l.nextFocus)}</div>` : ''}
+        </div>
+      `).join('');
     }
 
     /* =========================================
-       削除・デモデータ・バックアップ
+       削除・デモデータ・JSONバックアップ
        ========================================= */
     function askDelete(id) {
       pendingDeleteId = id;
-      document.getElementById('delete-modal').classList.add('open');
+      openModal('delete-modal');
     }
 
     function executeDelete() {
@@ -2021,7 +2045,7 @@
       setLogs(logs);
       pendingDeleteId = null;
       closeModal('delete-modal');
-      updateTodayReminder();
+      updateReminderBanner();
       renderHistoryTab();
       showToast('記録を削除しました');
     }
@@ -2034,13 +2058,12 @@
       a.download = `golf-practice-backup-${getTodayStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('JSONファイルを書き出しました');
+      showToast('JSONファイルを保存しました');
     }
 
     function copyJsonBackup() {
-      const text = JSON.stringify(getLogs());
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = JSON.stringify(getLogs());
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
@@ -2054,77 +2077,56 @@
       document.body.removeChild(ta);
     }
 
-    function importJsonFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => applyImportedJson(ev.target.result);
-      reader.readAsText(file);
-      e.target.value = '';
-    }
-
     function executePasteImport() {
       const raw = document.getElementById('import-paste-area').value.trim();
-      if (applyImportedJson(raw)) {
-        closeModal('import-modal');
-      }
-    }
-
-    function applyImportedJson(raw) {
       try {
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) throw new Error('Invalid');
         setLogs(parsed);
-        updateTodayReminder();
+        updateReminderBanner();
         renderHistoryTab();
+        closeModal('import-modal');
         showToast(`${parsed.length}件のデータを復元しました`);
-        return true;
       } catch (e) {
         showToast('JSONの形式が正しくありません');
-        return false;
       }
     }
 
     function insertDemoData() {
       const demos = [
         {
-          id: 'demo_4', createdAt: 4, date: '2026-12-19', balls: 150, minutes: 90, menuDoneCount: 7,
-          drCounts: { ideal: 17, slice: 2, hook: 1, low: 0, fat: 0 }, drTotal: 20, drRate: 85, drPassed: true,
-          faceMarks: [{x:148,y:86},{x:155,y:92},{x:144,y:80},{x:160,y:90}], drSoleScuff: false,
-          i9Sole: '消えた（理想）', i9Height: '下から2〜4本目（理想）', i9Feel: '低く乾いた音（理想）',
-          awCarry: { 30: 31, 50: 49, 80: 82, 100: 99, 120: 118 },
-          nextFocus: '仮想ラウンドの1球目から空中スクエア1秒確認を徹底する', memo: '10-2時から入るとDRの芯に集まった。'
+          id: 'demo_v2_3', createdAt: 3, date: '2026-12-26', balls: 150,
+          i9Sole: '薄い◎', i9Tags: ['クリーン◎'], i9Memo: 'AWを最後にしたらシャンクゼロ',
+          drCounts: { ideal: 17, slice: 2, hook: 1, lowFat: 0 }, drTotal: 20, drRate: 85, drPassed: true,
+          faceMarks: [{x:148,y:86},{x:154,y:92},{x:144,y:84},{x:158,y:89}],
+          vrFeel: 'スムーズ◎', awCarry: { 50: 49, 80: 82, 100: 99, 120: 118 }, awMiss: 'なし◎',
+          bestThing: '9iから入る順番にしたらアイアンが安定した',
+          nextFocus: 'DRは空中スクエア1秒確認を徹底する'
         },
         {
-          id: 'demo_3', createdAt: 3, date: '2026-12-13', balls: 150, minutes: 90, menuDoneCount: 6,
-          drCounts: { ideal: 15, slice: 3, hook: 1, low: 1, fat: 0 }, drTotal: 20, drRate: 75, drPassed: false,
-          faceMarks: [{x:162,y:88},{x:150,y:95},{x:178,y:92}], drSoleScuff: false,
-          i9Sole: 'うっすら', i9Height: '下から2〜4本目（理想）', i9Feel: '低く乾いた音（理想）',
-          awCarry: { 30: 29, 50: 53, 80: 78, 100: 96, 120: 115 },
-          nextFocus: 'DRのフォローを時計の12時半〜1時方向へ押し出す', memo: '軽いフェードが安定してきた。'
+          id: 'demo_v2_2', createdAt: 2, date: '2026-12-19', balls: 150,
+          i9Sole: '普通△', i9Tags: ['クリーン◎', 'ダフリ気味'], i9Memo: '',
+          drCounts: { ideal: 15, slice: 3, hook: 1, lowFat: 1 }, drTotal: 20, drRate: 75, drPassed: false,
+          faceMarks: [{x:162,y:88},{x:150,y:95},{x:176,y:92}],
+          vrFeel: '少し迷った△', awCarry: { 50: 53, 80: 78, 100: 96, 120: 115 }, awMiss: 'なし◎',
+          bestThing: '10時-2時から入るとDRの芯に集まった',
+          nextFocus: '9iでボールの左側面を見る意識を固定する'
         },
         {
-          id: 'demo_2', createdAt: 2, date: '2026-12-06', balls: 140, minutes: 85, menuDoneCount: 5,
-          drCounts: { ideal: 12, slice: 5, hook: 2, low: 1, fat: 0 }, drTotal: 20, drRate: 60, drPassed: false,
-          faceMarks: [{x:185,y:105},{x:152,y:76},{x:195,y:98}], drSoleScuff: true,
-          i9Sole: 'うっすら', i9Height: 'やや上寄り', i9Feel: '少し噛み感',
-          awCarry: { 30: 27, 50: 55, 80: 75, 100: 94, 120: 112 },
-          nextFocus: '9iでボール後方5〜10cmのダフリ検知ドリルを10球行う', memo: 'ヒール寄りの打点が少し残った。'
-        },
-        {
-          id: 'demo_1', createdAt: 1, date: '2026-11-29', balls: 150, minutes: 90, menuDoneCount: 5,
-          drCounts: { ideal: 9, slice: 6, hook: 3, low: 2, fat: 0 }, drTotal: 20, drRate: 45, drPassed: false,
-          faceMarks: [{x:205,y:65},{x:190,y:115},{x:140,y:60}], drSoleScuff: true,
-          i9Sole: '濃い', i9Height: '上部・トップ', i9Feel: '少し噛み感',
-          awCarry: { 30: 25, 50: 58, 80: 72, 100: 91, 120: 110 },
-          nextFocus: '靴1/2足離れて立ち、空中で本来のスクエアに握る', memo: '地面に置いて握っていたのが低弾道の原因だった。'
+          id: 'demo_v2_1', createdAt: 1, date: '2026-12-12', balls: 150,
+          i9Sole: '濃い×', i9Tags: ['ダフリ気味'], i9Memo: '',
+          drCounts: { ideal: 11, slice: 5, hook: 2, lowFat: 2 }, drTotal: 20, drRate: 55, drPassed: false,
+          faceMarks: [{x:188,y:102},{x:152,y:76},{x:196,y:96}],
+          vrFeel: '少し迷った△', awCarry: { 50: 56, 80: 75, 100: 93, 120: 112 }, awMiss: '少し出た△',
+          bestThing: '靴半足分離れて立つ距離感が分かった',
+          nextFocus: 'DRのフォローを12時半〜1時方向へ振る'
         }
       ];
-      const existing = getLogs().filter(l => !l.id.startsWith('demo_'));
+      const existing = getLogs().filter(l => !String(l.id).startsWith('demo_'));
       setLogs([...demos, ...existing]);
-      updateTodayReminder();
+      updateReminderBanner();
       renderHistoryTab();
-      showToast('デモデータを4件投入しました');
+      showToast('デモデータを3件投入しました');
     }
 
     function escapeHtml(str) {
